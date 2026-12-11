@@ -183,6 +183,38 @@ contains no status or periodically generated data.
 include::{samplesdir}/restriction.xml[tag=validity,indent=0]
 ----
 
+[[zpracovani]]
+=== Processing by the consumer
+
+* *Situations and records:* the consumer matches situations by the situation `@id` and records by the record
+  `@id`; a record with a higher `@version` replaces the previous version of the same record, the same or a lower
+  version is skipped (<<verzovani>>).
+* *One event:* the records of one situation (cause and consequences) belong to one event; an event in both
+  directions is one record with a bidirectional location, not two records.
+* *Validity:* a record is valid from `overallStartTime` to `overallEndTime`, possibly only in the daily period
+  `validPeriod`; after `overallEndTime` the event has ended even if no further message arrives. An event ended
+  earlier is recognised by a new version of the record with the end of validity at the time of the message
+  (<<platnost>>).
+* *Location:* all location referencing methods describe the same section; the consumer uses the one it supports
+  (<<polohy>>). An itinerary (<<trasa>>) and a group of sections (<<skupiny>>) are the location of one event.
+include::{kitdir}/shared/en/zpracovani.adoc[]
+
+[[validace]]
+=== Validation
+
+include::{kitdir}/shared/en/validace.adoc[]
+* uniqueness of the `@id` of situations and records in the publication; at most one record of each type in
+  a situation (<<situace>>),
+* `situationVersionTime` equal to the latest `situationRecordVersionTime` of the situation's records; a new record
+  version one higher and with a later `situationRecordVersionTime` (<<verzovani>>),
+* only records of operator actions (descendants of `sit:OperatorAction`, <<typy>>);
+  `headerInformation` = `noRestriction` and `real`; `generalPublicComment` in every record,
+* `validityStatus` = `definedByValidityTimeSpec`, the end of validity `overallEndTime` not earlier than the start
+  (<<platnost>>),
+* the location: at least one referencing method; a `loc:SingleRoadLinearLocation` lies on one road and has at most
+  one `alertCLinear`; an itinerary and a group have at least two parts, the parts of an itinerary follow each other
+  in `@index` order and have the same directionality (<<polohy>>, <<trasa>>, <<skupiny>>).
+
 [[polohy]]
 == Location referencing
 

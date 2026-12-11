@@ -179,6 +179,34 @@ generovaná data.
 include::{samplesdir}/restriction.xml[tag=validity,indent=0]
 ----
 
+[[zpracovani]]
+=== Zpracování u odběratele
+
+* *Situace a záznamy:* odběratel páruje situace podle `@id` situace a záznamy podle `@id` záznamu; záznam
+  s vyšší `@version` nahrazuje předchozí verzi téhož záznamu, stejnou nebo nižší verzi přeskočí (<<verzovani>>).
+* *Jedna událost:* záznamy jedné situace (příčina a důsledky) patří k jedné události; událost v obou směrech je
+  jeden záznam s obousměrnou polohou, nikoli dva záznamy.
+* *Platnost:* záznam platí od `overallStartTime` do `overallEndTime`, případně jen v denním úseku `validPeriod`;
+  po `overallEndTime` událost skončila, i když už nepřijde další zpráva. Událost ukončenou dříve pozná odběratel
+  podle nové verze záznamu s koncem platnosti v čase zprávy (<<platnost>>).
+* *Poloha:* všechny metody popisu polohy popisují tentýž úsek; odběratel použije tu, kterou umí (<<polohy>>).
+  Trasa (<<trasa>>) i skupina úseků (<<skupiny>>) jsou poloha jedné události.
+include::{kitdir}/shared/cs/zpracovani.adoc[]
+
+[[validace]]
+=== Validace
+
+include::{kitdir}/shared/cs/validace.adoc[]
+* jedinečnost `@id` situací a záznamů v publikaci; v situaci nejvýše jeden záznam každého typu (<<situace>>),
+* `situationVersionTime` rovný nejnovějšímu `situationRecordVersionTime` záznamů situace; nová verze záznamu
+  o jedna vyšší a s pozdějším `situationRecordVersionTime` (<<verzovani>>),
+* jen záznamy akcí správce komunikace (potomci `sit:OperatorAction`, <<typy>>);
+  `headerInformation` = `noRestriction` a `real`; `generalPublicComment` u každého záznamu,
+* `validityStatus` = `definedByValidityTimeSpec`, konec platnosti `overallEndTime` není dříve než počátek (<<platnost>>),
+* polohu: alespoň jedna metoda popisu; `loc:SingleRoadLinearLocation` leží na jedné komunikaci a má nejvýše jeden
+  `alertCLinear`; trasa i skupina mají nejméně dvě části, části trasy navazují v pořadí `@index` a mají shodnou
+  směrovost (<<polohy>>, <<trasa>>, <<skupiny>>).
+
 [[polohy]]
 == Popisování poloh
 
