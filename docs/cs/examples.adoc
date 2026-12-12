@@ -125,3 +125,26 @@ Poloha::
 Network), část 2 na navazující silnici III/34042 (čtyři úseky). Každá část je liniová poloha
 `loc:SingleRoadLinearLocation` s vlastním průběhem `gmlLineString`; konec první části je počátkem druhé. Úseky slouží
 oběma směrům (`directionRelativeOnLinearSection` = `both`).
+
+=== accident-cause.xml – uzavírka s příčinou z vynechaného záznamu
+
+Krátkodobé uzavírání silnice I/20 u obce Sedlec v důsledku nehody; situace odpovídá vzorku `accident.xml` formátu
+`x-format:cz-ndic_d2-common-v2.0`.
+
+[source,xml]
+----
+include::{samplesdir}/accident-cause.xml[tags=**]
+----
+
+Situace::
+Situace má stejný identifikátor jako ve formátu common. Záznamy nehody a překážky (`sit:Accident`,
+`sit:GeneralObstruction`) nejsou akce správce komunikace, a proto ve formátu chybí. Jediný ponechaný záznam
+`sit:RoadOrCarriagewayOrLaneManagement` ve verzi 6 – krátkodobé uzavírání silnice (`intermittentShortTermClosures`) –
+nese příčinu `cause/causeType` = `accident`. `situationVersionTime` je roven jeho `situationRecordVersionTime`.
+
+Platnost::
+1.{nbsp}10.{nbsp}2026 od 12:10 do 15:10.
+
+Poloha::
+Stejná jako ve vzorku `accident.xml` formátu common: krátký úsek silnice I/20 popsaný metodami ALERT-C, OpenLR,
+staničením, úsekem Global Network a průběhem `gmlLineString`.
