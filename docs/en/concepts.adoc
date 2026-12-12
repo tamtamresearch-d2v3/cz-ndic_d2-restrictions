@@ -195,6 +195,7 @@ include::{samplesdir}/restriction.xml[tag=validity,indent=0]
   `validPeriod`; after `overallEndTime` the event has ended even if no further message arrives. An event ended
   earlier is recognised by a new version of the record whose end of validity equals its `situationRecordVersionTime`; a record whose start and end of validity equal the version time is a cancelled event
   (<<platnost>>).
+* *Missing object:* a situation and a record end only with the end of their validity; NDIC stops publishing them only after it. The consumer removes a record after its `overallEndTime`; it does not determine the end from the absence of a situation or record in the publication. A record whose `overallEndTime` has passed is ignored by the consumer even if it is in the publication (<<platnost>>).
 * *Location:* all location referencing methods describe the same section; the consumer uses the one it supports
   (<<polohy>>). An itinerary (<<trasa>>) and a group of sections (<<skupiny>>) are the location of one event.
 include::{kitdir}/shared/en/zpracovani.adoc[]
