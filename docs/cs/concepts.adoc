@@ -165,7 +165,7 @@ Platí-li událost jen v určité části dne (např. práce jen přes den, v no
 doplňuje se interval elementem `validPeriod`: název období `periodName` a denní časový úsek
 `recurringTimePeriodOfDay` (`startTimeOfPeriod`, `endTimeOfPeriod`); časy denního úseku jsou místní čas ČR (SEČ/SELČ)
 bez posunu, a je-li `endTimeOfPeriod` menší než `startTimeOfPeriod`, úsek přechází přes půlnoc. Opakuje-li se událost jinak (např.
-jen v některé dny), popisuje se více po sobě jdoucími záznamy.
+jen v některé dny), popisuje se každý souvislý výskyt samostatnou situací s vlastním identifikátorem.
 Interval platnosti může ležet v minulosti, přítomnosti i budoucnosti.
 
 Událost se publikuje s očekávanou nebo plánovanou dobou ukončení (`overallEndTime`), kterou poskytovatel podle
