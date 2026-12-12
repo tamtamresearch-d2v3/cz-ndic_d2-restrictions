@@ -170,7 +170,7 @@ Interval platnosti může ležet v minulosti, přítomnosti i budoucnosti.
 
 Událost se publikuje s očekávanou nebo plánovanou dobou ukončení (`overallEndTime`), kterou poskytovatel podle
 vývoje upřesňuje novými verzemi záznamu. Událost skončí buď vypršením platnosti (skončila podle plánu), nebo ji
-poskytovatel ukončí dříve tak, že konec platnosti nastaví na čas zprávy. Formát neobsahuje stavová ani periodicky
+poskytovatel ukončí dříve novou verzí záznamu, v níž je konec platnosti (`overallEndTime`) roven jejímu `situationRecordVersionTime`. Plánovanou událost zrušenou před jejím počátkem (i omylem zveřejněnou) ukončí nová verze záznamu, v níž jsou počátek i konec platnosti (`overallStartTime`, `overallEndTime`) rovny jejímu `situationRecordVersionTime`. Formát neobsahuje stavová ani periodicky
 generovaná data.
 
 .Časová platnost záznamu (vzorek `restriction.xml`)
@@ -188,7 +188,7 @@ include::{samplesdir}/restriction.xml[tag=validity,indent=0]
   jeden záznam s obousměrnou polohou, nikoli dva záznamy.
 * *Platnost:* záznam platí od `overallStartTime` do `overallEndTime`, případně jen v denním úseku `validPeriod`;
   po `overallEndTime` událost skončila, i když už nepřijde další zpráva. Událost ukončenou dříve pozná odběratel
-  podle nové verze záznamu s koncem platnosti v čase zprávy (<<platnost>>).
+  podle nové verze záznamu s koncem platnosti rovným jejímu `situationRecordVersionTime`; záznam s počátkem i koncem platnosti rovným času verze je zrušená událost (<<platnost>>).
 * *Poloha:* všechny metody popisu polohy popisují tentýž úsek; odběratel použije tu, kterou umí (<<polohy>>).
   Trasa (<<trasa>>) i skupina úseků (<<skupiny>>) jsou poloha jedné události.
 include::{kitdir}/shared/cs/zpracovani.adoc[]

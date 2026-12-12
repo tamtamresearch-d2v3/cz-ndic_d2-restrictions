@@ -174,7 +174,7 @@ or the future.
 
 An event is published with its expected or planned end (`overallEndTime`), which the provider refines with new
 versions of the record as the situation develops. The event ends either when its validity expires (it ended as
-planned), or the provider ends it earlier by setting the end of validity to the time of the message. The format
+planned), or the provider ends it earlier by a new version of the record whose end of validity (`overallEndTime`) equals its `situationRecordVersionTime`. A planned event cancelled before its start (or published by mistake) is ended by a new version of the record whose start and end of validity (`overallStartTime`, `overallEndTime`) both equal its `situationRecordVersionTime`. The format
 contains no status or periodically generated data.
 
 .Validity of a record (sample `restriction.xml`)
@@ -193,7 +193,7 @@ include::{samplesdir}/restriction.xml[tag=validity,indent=0]
   directions is one record with a bidirectional location, not two records.
 * *Validity:* a record is valid from `overallStartTime` to `overallEndTime`, possibly only in the daily period
   `validPeriod`; after `overallEndTime` the event has ended even if no further message arrives. An event ended
-  earlier is recognised by a new version of the record with the end of validity at the time of the message
+  earlier is recognised by a new version of the record whose end of validity equals its `situationRecordVersionTime`; a record whose start and end of validity equal the version time is a cancelled event
   (<<platnost>>).
 * *Location:* all location referencing methods describe the same section; the consumer uses the one it supports
   (<<polohy>>). An itinerary (<<trasa>>) and a group of sections (<<skupiny>>) are the location of one event.
