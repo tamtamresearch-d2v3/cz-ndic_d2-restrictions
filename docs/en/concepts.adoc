@@ -422,7 +422,7 @@ sections:
    (`loc:SingleRoadLinearLocation`) by GN sections and the location path; OpenLR and ALERT-C are given where
    they can be encoded for that section (ALERT-C locations cover only part of the road network),
 ** the order of the sections has no meaning.
-* *Recurring area* (regular winter closures, permanent diversion routes) – reference to a predefined group
+* *Recurring area* (regular winter closures) – reference to a predefined group
   of the `x-format:cz-ndic_d2-pls-v2.0` format:
 ** `locationReference` of type `loc:LocationGroupByReference`,
 ** with `predefinedLocationGroupReference` (`@targetClass` = `loc:PredefinedLocationGroup`).

@@ -405,7 +405,7 @@ jedním záznamem, jehož poloha je skupinou úseků:
    (`loc:SingleRoadLinearLocation`) úseky GN a průběhem; OpenLR a ALERT-C se uvádějí, lze-li je pro daný
    úsek zakódovat (lokace ALERT-C pokrývají jen část silniční sítě),
 ** pořadí úseků nemá význam.
-* *Opakující se oblast* (pravidelné zimní uzavírky, stálé objízdné trasy) – odkaz na předdefinovanou
+* *Opakující se oblast* (pravidelné zimní uzavírky) – odkaz na předdefinovanou
   skupinu formátu `x-format:cz-ndic_d2-pls-v2.0`:
 ** `locationReference` typu `loc:LocationGroupByReference`,
 ** s `predefinedLocationGroupReference` (`@targetClass` = `loc:PredefinedLocationGroup`).
