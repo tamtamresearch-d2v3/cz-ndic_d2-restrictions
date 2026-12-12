@@ -90,7 +90,7 @@ include::{samplesdir}/restriction.xml[tag=record-meta,indent=0]
 * `probabilityOfOccurrence`:
 ** `certain` – událost, která nastala, i plánovaná událost (ta má počátek platnosti v budoucnu, viz
    <<platnost>>),
-** `probable` – dosud neověřená informace (předběžné hlášení z nepotvrzeného zdroje),
+** `probable` – jev pravděpodobně nastal nebo nastane, není však jistý (např. předběžné hlášení z nepotvrzeného zdroje),
 ** `riskOf` – hrozící jev, o kterém není jisté, zda nastane.
 * `safetyRelatedMessage` – `true` označuje informaci související s bezpečností silničního provozu (SRTI).
 * `source` – původce informace, který ji vytvořil a odpovídá za její správnost (`sourceIdentification`, případně

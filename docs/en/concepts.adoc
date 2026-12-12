@@ -92,7 +92,7 @@ include::{samplesdir}/restriction.xml[tag=record-meta,indent=0]
 * `probabilityOfOccurrence`:
 ** `certain` – an event that has occurred and also a planned event (its validity starts in the future, see
    <<platnost>>),
-** `probable` – information not yet verified (a preliminary report from an unconfirmed source),
+** `probable` – the phenomenon has probably occurred or will probably occur but is not certain (e.g. a preliminary report from an unconfirmed source),
 ** `riskOf` – an impending phenomenon that may or may not occur.
 * `safetyRelatedMessage` – `true` marks safety-related traffic information (SRTI).
 * `source` – originator of the information, who created it and is responsible for its correctness (`sourceIdentification`,
