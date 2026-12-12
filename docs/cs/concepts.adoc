@@ -201,7 +201,7 @@ include::{kitdir}/shared/cs/validace.adoc[]
 * `situationVersionTime` rovný nejnovějšímu `situationRecordVersionTime` záznamů situace; nová verze záznamu
   o jedna vyšší a s pozdějším `situationRecordVersionTime` (<<verzovani>>),
 * jen záznamy akcí správce komunikace (potomci `sit:OperatorAction`, <<typy>>);
-  `headerInformation` = `noRestriction` a `real`; `generalPublicComment` u každého záznamu,
+  `generalPublicComment` u každého záznamu,
 * `validityStatus` = `definedByValidityTimeSpec`, konec platnosti `overallEndTime` není dříve než počátek (<<platnost>>),
 * polohu: alespoň jedna metoda popisu; `loc:SingleRoadLinearLocation` leží na jedné komunikaci a má nejvýše jeden
   `alertCLinear`; trasa i skupina mají nejméně dvě části, části trasy navazují v pořadí `@index` a mají shodnou

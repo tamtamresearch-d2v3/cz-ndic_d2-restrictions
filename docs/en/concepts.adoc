@@ -208,7 +208,7 @@ include::{kitdir}/shared/en/validace.adoc[]
 * `situationVersionTime` equal to the latest `situationRecordVersionTime` of the situation's records; a new record
   version one higher and with a later `situationRecordVersionTime` (<<verzovani>>),
 * only records of operator actions (descendants of `sit:OperatorAction`, <<typy>>);
-  `headerInformation` = `noRestriction` and `real`; `generalPublicComment` in every record,
+  `generalPublicComment` in every record,
 * `validityStatus` = `definedByValidityTimeSpec`, the end of validity `overallEndTime` not earlier than the start
   (<<platnost>>),
 * the location: at least one referencing method; a `loc:SingleRoadLinearLocation` lies on one road and has at most
