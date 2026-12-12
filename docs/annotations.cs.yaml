@@ -46,6 +46,9 @@ _unused_types: [LinearLocation]
 Situation:
   situationRecord:
     variants: reduced
+SituationRecord:
+  cause:
+    ndic: Příčina doplněná za záznam jiného typu vynechaný ze situace formátu common (viz Koncepty).
 SingleRoadLinearLocation:
   alertCLinear:
     card: 0..1

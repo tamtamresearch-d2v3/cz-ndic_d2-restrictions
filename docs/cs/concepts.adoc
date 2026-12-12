@@ -8,6 +8,8 @@ publikovány společně s ostatními událostmi. Výběr profilu restrictions vz
 omezením na akce správce komunikace (`sit:OperatorAction`); struktury a pravidla jsou v obou formátech
 shodné.
 
+Situace má stejný identifikátor jako ve formátu `x-format:cz-ndic_d2-common-v2.0` a obsahuje jen její záznamy akcí správce komunikace. Za každý vynechaný záznam jiného typu nese každý ponechaný záznam příčinu `cause/causeType`, nemá-li ji (nehoda → `accident`, překážka vozidlem → `vehicleObstruction`, ostatní překážka → `obstruction`, překážka prostředím → `environmentalObstruction`, veřejná akce → `publicEvent`, zásah orgánů → `authorityOperation`, podmínky → `drivingConditions`). `situationVersionTime` je nejnovější `situationRecordVersionTime` ponechaných záznamů, a proto může být dřívější než u téže situace ve formátu common. Situace bez záznamu akce správce se nepublikuje.
+
 Formát vychází z DATEX II publikace `sit:SituationPublication` <<EN16157-3>>. Používá model DATEX II 3.7 bez národních rozšíření. Do publikace
 nepatří žádné stavové informace.
 
@@ -201,7 +203,7 @@ include::{kitdir}/shared/cs/validace.adoc[]
 * jedinečnost `@id` situací a záznamů v publikaci; v situaci nejvýše jeden záznam každého typu (<<situace>>),
 * `situationVersionTime` rovný nejnovějšímu `situationRecordVersionTime` záznamů situace; nová verze záznamu
   o jedna vyšší a s pozdějším `situationRecordVersionTime` (<<verzovani>>),
-* jen záznamy akcí správce komunikace (potomci `sit:OperatorAction`, <<typy>>);
+* jen záznamy akcí správce komunikace (potomci `sit:OperatorAction`, <<typy>>); `cause` u každého záznamu situace, ze které byl vynechán záznam jiného typu;
   `generalPublicComment` u každého záznamu,
 * `validityStatus` = `definedByValidityTimeSpec`, konec platnosti `overallEndTime` není dříve než počátek (<<platnost>>),
 * polohu: alespoň jedna metoda popisu; `loc:SingleRoadLinearLocation` leží na jedné komunikaci a má nejvýše jeden

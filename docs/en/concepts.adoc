@@ -8,6 +8,8 @@ published together with other events. The restrictions profile selection is deri
 selection by limiting it to road operator actions (`sit:OperatorAction`); the structures and rules are the same
 in both formats.
 
+A situation has the same identifier as in the format `x-format:cz-ndic_d2-common-v2.0` and contains only its records of road operator actions. For each omitted record of another type, every retained record carries the cause `cause/causeType` unless it has one (accident → `accident`, vehicle obstruction → `vehicleObstruction`, other obstruction → `obstruction`, environmental obstruction → `environmentalObstruction`, public event → `publicEvent`, authority operation → `authorityOperation`, conditions → `drivingConditions`). `situationVersionTime` is the latest `situationRecordVersionTime` of the retained records and may therefore be earlier than for the same situation in the common format. A situation without a road operator action record is not published.
+
 The format is based on the DATEX II publication `sit:SituationPublication` <<EN16157-3>>. It uses the DATEX II 3.7 model without national extensions. No status
 information is part of the publication.
 
@@ -208,7 +210,7 @@ include::{kitdir}/shared/en/validace.adoc[]
   a situation (<<situace>>),
 * `situationVersionTime` equal to the latest `situationRecordVersionTime` of the situation's records; a new record
   version one higher and with a later `situationRecordVersionTime` (<<verzovani>>),
-* only records of operator actions (descendants of `sit:OperatorAction`, <<typy>>);
+* only records of operator actions (descendants of `sit:OperatorAction`, <<typy>>); `cause` in every record of a situation from which a record of another type was omitted;
   `generalPublicComment` in every record,
 * `validityStatus` = `definedByValidityTimeSpec`, the end of validity `overallEndTime` not earlier than the start
   (<<platnost>>),
