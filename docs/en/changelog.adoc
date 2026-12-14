@@ -52,6 +52,7 @@
 ** The directionality of an event (`alertCAffectedDirection`) follows the directionality in the ALERT-C event list <<ISO14819-2>>.
 * Changes of release candidate RC2 compared to RC1:
 ** New subsections Processing by the consumer (<<zpracovani>>) and Validation (<<validace>>); the consumer processes only messages with the exact profile version and rejects a message invalid against the schema as a whole.
+** `publicationTime` is the time of the last change of the publication content; without a change of content the original time is kept and the message is unchanged.
 ** An event ended early is a new version of the record with the end of validity equal to the version time; a cancelled planned event has both start and end of validity equal to the version time.
 ** An event ends only by the end of validity; the end is not derived from the absence of a situation in the publication, expired records are ignored by the consumer.
 ** An event repeated only on some days is published as separate situations; the meaning of `probable` is clarified.
