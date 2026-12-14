@@ -45,3 +45,10 @@
 ** Původní počet pruhů (`originalNumberOfLanes`) se uvádí u jízdního pásu (`carriageway`), ne v `impact`.
 * Původ dat:
 ** Směrovost události (`alertCAffectedDirection`) vychází ze směrovosti v katalogu událostí ALERT-C <<ISO14819-2>>.
+* Změny kandidáta na vydání RC2 proti RC1:
+** Nové podkapitoly Zpracování u odběratele (<<zpracovani>>) a Validace (<<validace>>); odběratel zpracovává jen zprávy s přesnou verzí profilu a zprávu nevalidní proti schématu odmítne celou.
+** Předčasné ukončení události je nová verze záznamu s koncem platnosti rovným času verze; zrušená plánovaná událost má počátek i konec platnosti rovné času verze.
+** Událost končí jen koncem platnosti; z nepřítomnosti situace v publikaci se konec neurčuje, prošlé záznamy odběratel ignoruje.
+** Událost opakovaná jen v některé dny se publikuje jako samostatné situace; upřesněn význam `probable`.
+** Na předdefinovanou trasu formát neodkazuje; stálé objízdné trasy se neuvádějí jako skupina poloh.
+** Popsáno odvození situace z formátu `cz-ndic_d2-common` (příčina, čas verze situace).

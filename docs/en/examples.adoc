@@ -131,3 +131,27 @@ Location::
 sections), part 2 on the adjoining road III/34042 (four sections). Each part is a linear location
 `loc:SingleRoadLinearLocation` with its own location path `gmlLineString`; the end of the first part is the start of
 the second. The sections serve both directions (`directionRelativeOnLinearSection` = `both`).
+
+=== accident-cause.xml – closure with the cause from an omitted record
+
+Intermittent short-term closures of road I/20 near Sedlec caused by an accident; the situation corresponds to the
+sample `accident.xml` of the format `x-format:cz-ndic_d2-common-v2.0`.
+
+[source,xml]
+----
+include::{samplesdir}/accident-cause.xml[tags=**]
+----
+
+Situation::
+The situation has the same identifier as in the common format. The accident and obstruction records
+(`sit:Accident`, `sit:GeneralObstruction`) are not road operator actions and are therefore absent from the format.
+The only retained record `sit:RoadOrCarriagewayOrLaneManagement` in version 6 – intermittent short-term closures
+(`intermittentShortTermClosures`) – carries the cause `cause/causeType` = `accident`. `situationVersionTime` equals
+its `situationRecordVersionTime`.
+
+Validity::
+1{nbsp}October 2026 from 12:10 to 15:10.
+
+Location::
+The same as in the sample `accident.xml` of the common format: a short section of road I/20 described by ALERT-C,
+OpenLR, chainage, a Global Network section and the location path `gmlLineString`.

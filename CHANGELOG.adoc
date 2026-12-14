@@ -9,4 +9,9 @@ Formát převeden na model DATEX II 3.7 (dříve cz-ndic_d2-restrictions-v1.2 (D
 * Síť Global Network označena `CZ-RSD-GlobalNetwork`.
 * Změněné měřítko procent (0–100), kód země ALERT-C (`2`) a hodnoty výčtů – viz dokumentace, příloha Historie změn.
 
+Kandidát na vydání RC2 (proti RC1):
+
+* `feedType` ve vzorcích `x-source:cz-ndic_d2-restrictions-pull` (dříve `…-pull-v1`; první zdroj řady je bez čísla).
+* Nový vzorek `accident-cause.xml` (uzavírka s příčinou nehoda).
+
 Podrobný popis viz dokumentace formátu (příloha Historie změn dokumentace).

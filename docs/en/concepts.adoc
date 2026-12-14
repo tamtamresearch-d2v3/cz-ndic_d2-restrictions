@@ -8,6 +8,8 @@ published together with other events. The restrictions profile selection is deri
 selection by limiting it to road operator actions (`sit:OperatorAction`); the structures and rules are the same
 in both formats.
 
+A situation has the same identifier as in the format `x-format:cz-ndic_d2-common-v2.0` and contains only its records of road operator actions. For each omitted record of another type, every retained record carries the cause `cause/causeType` unless it has one (accident → `accident`, vehicle obstruction → `vehicleObstruction`, other obstruction → `obstruction`, environmental obstruction → `environmentalObstruction`, public event → `publicEvent`, authority operation → `authorityOperation`, conditions → `drivingConditions`). `situationVersionTime` is the latest `situationRecordVersionTime` of the retained records and may therefore be earlier than for the same situation in the common format. A situation without a road operator action record is not published.
+
 The format is based on the DATEX II publication `sit:SituationPublication` <<EN16157-3>>. It uses the DATEX II 3.7 model without national extensions. No status
 information is part of the publication.
 
@@ -92,7 +94,7 @@ include::{samplesdir}/restriction.xml[tag=record-meta,indent=0]
 * `probabilityOfOccurrence`:
 ** `certain` – an event that has occurred and also a planned event (its validity starts in the future, see
    <<platnost>>),
-** `probable` – information not yet verified (a preliminary report from an unconfirmed source),
+** `probable` – the phenomenon has probably occurred or will probably occur but is not certain (e.g. a preliminary report from an unconfirmed source),
 ** `riskOf` – an impending phenomenon that may or may not occur.
 * `safetyRelatedMessage` – `true` marks safety-related traffic information (SRTI).
 * `source` – originator of the information, who created it and is responsible for its correctness (`sourceIdentification`,
@@ -168,13 +170,13 @@ If an event applies only in a certain part of the day (e.g. works only during th
 outside rush hours), the interval is supplemented by the `validPeriod` element: the period name
 `periodName` and the daily time period `recurringTimePeriodOfDay` (`startTimeOfPeriod`,
 `endTimeOfPeriod`); times of the daily period are Czech local time (CET/CEST) without offset, and if
-`endTimeOfPeriod` is earlier than `startTimeOfPeriod`, the period spans midnight. An event recurring in another way (e.g. only on some days) is described by several
-consecutive records. The validity interval may lie in the past, the present
+`endTimeOfPeriod` is earlier than `startTimeOfPeriod`, the period spans midnight. An event recurring in another way (e.g. only on some days) is described by a separate situation with its own identifier for each continuous occurrence.
+The validity interval may lie in the past, the present
 or the future.
 
 An event is published with its expected or planned end (`overallEndTime`), which the provider refines with new
 versions of the record as the situation develops. The event ends either when its validity expires (it ended as
-planned), or the provider ends it earlier by setting the end of validity to the time of the message. The format
+planned), or the provider ends it earlier by a new version of the record whose end of validity (`overallEndTime`) equals its `situationRecordVersionTime`. A planned event cancelled before its start (or published by mistake) is ended by a new version of the record whose start and end of validity (`overallStartTime`, `overallEndTime`) both equal its `situationRecordVersionTime`. The format
 contains no status or periodically generated data.
 
 .Validity of a record (sample `restriction.xml`)
@@ -193,8 +195,9 @@ include::{samplesdir}/restriction.xml[tag=validity,indent=0]
   directions is one record with a bidirectional location, not two records.
 * *Validity:* a record is valid from `overallStartTime` to `overallEndTime`, possibly only in the daily period
   `validPeriod`; after `overallEndTime` the event has ended even if no further message arrives. An event ended
-  earlier is recognised by a new version of the record with the end of validity at the time of the message
+  earlier is recognised by a new version of the record whose end of validity equals its `situationRecordVersionTime`; a record whose start and end of validity equal the version time is a cancelled event
   (<<platnost>>).
+* *Missing object:* a situation and a record end only with the end of their validity; NDIC stops publishing them only after it. The consumer removes a record after its `overallEndTime`; it does not determine the end from the absence of a situation or record in the publication. A record whose `overallEndTime` has passed is ignored by the consumer even if it is in the publication (<<platnost>>).
 * *Location:* all location referencing methods describe the same section; the consumer uses the one it supports
   (<<polohy>>). An itinerary (<<trasa>>) and a group of sections (<<skupiny>>) are the location of one event.
 include::{kitdir}/shared/en/zpracovani.adoc[]
@@ -207,8 +210,8 @@ include::{kitdir}/shared/en/validace.adoc[]
   a situation (<<situace>>),
 * `situationVersionTime` equal to the latest `situationRecordVersionTime` of the situation's records; a new record
   version one higher and with a later `situationRecordVersionTime` (<<verzovani>>),
-* only records of operator actions (descendants of `sit:OperatorAction`, <<typy>>);
-  `headerInformation` = `noRestriction` and `real`; `generalPublicComment` in every record,
+* only records of operator actions (descendants of `sit:OperatorAction`, <<typy>>); `cause` in every record of a situation from which a record of another type was omitted;
+  `generalPublicComment` in every record,
 * `validityStatus` = `definedByValidityTimeSpec`, the end of validity `overallEndTime` not earlier than the start
   (<<platnost>>),
 * the location: at least one referencing method; a `loc:SingleRoadLinearLocation` lies on one road and has at most
@@ -421,7 +424,7 @@ sections:
    (`loc:SingleRoadLinearLocation`) by GN sections and the location path; OpenLR and ALERT-C are given where
    they can be encoded for that section (ALERT-C locations cover only part of the road network),
 ** the order of the sections has no meaning.
-* *Recurring area* (regular winter closures, permanent diversion routes) – reference to a predefined group
+* *Recurring area* (regular winter closures) – reference to a predefined group
   of the `x-format:cz-ndic_d2-pls-v2.0` format:
 ** `locationReference` of type `loc:LocationGroupByReference`,
 ** with `predefinedLocationGroupReference` (`@targetClass` = `loc:PredefinedLocationGroup`).
